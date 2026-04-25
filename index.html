@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Борщ и Вино — Ресторан в Екатеринбурге</title>
+  <meta name="description" content="Ресторан «Борщ и Вино» в Екатеринбурге. Авторская кухня, уютная атмосфера, онлайн-бронирование.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #FAF3E0;
+      --terra: #C0664C;
+      --terra-dark: #9B4A34;
+      --white: #FFFFFF;
+      --parchment: #F5ECD5;
+      --text: #2C2017;
+      --muted: #7A6455;
+      --border: #E2D5C0;
+      --gold: #C9A227;
+    }
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Inter', sans-serif; color: var(--text); background: var(--bg); overflow-x: hidden; }
+    h1,h2 { font-family: 'Playfair Display', serif; font-style: italic; font-weight: 700; letter-spacing: -.01em; }
+    h3 { font-family: 'Inter', sans-serif; font-weight: 700; }
+    h1 { font-size: clamp(36px, 5.5vw, 64px); line-height: 1.1; }
+    h2 { font-size: clamp(28px, 4vw, 44px); line-height: 1.2; }
+    h3 { font-size: clamp(17px, 2vw, 20px); }
+    p { font-size: 16px; line-height: 1.65; color: var(--muted); }
+    .container { max-width: 1180px; margin: 0 auto; padding: 0 20px; }
+    @media(min-width:768px){ .container { padding: 0 40px; } }
+    section { padding: 64px 0; }
+    @media(min-width:1024px){ section { padding: 96px 0; } }
+
+    /* BUTTONS */
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 0 28px; height: 50px; border-radius: 10px; font-family: 'Inter', sans-serif; font-size: 15px; font-weight: 600; cursor: pointer; border: none; text-decoration: none; transition: all .2s ease; }
+    .btn-terra { background: var(--terra); color: #fff; }
+    .btn-terra:hover { background: var(--terra-dark); transform: translateY(-1px); }
+    .btn-terra:active { transform: scale(.97); }
+    .btn-outline { background: transparent; color: var(--terra); border: 2px solid var(--terra); }
+    .btn-outline:hover { background: var(--terra); color: #fff; }
+    .btn-white { background: #fff; color: var(--terra); font-weight: 700; }
+    .btn-white:hover { background: var(--parchment); }
+    .btn-full { width: 100%; }
+
+    /* HEADER */
+    .site-header { position: fixed; top: 0; left: 0; right: 0; z-index: 100; transition: all .3s; }
+    .site-header.scrolled { background: var(--bg); border-bottom: 1px solid var(--border); box-shadow: 0 2px 12px rgba(44,32,23,.06); }
+    .header-inner { display: flex; align-items: center; justify-content: space-between; height: 72px; gap: 24px; }
+    .logo { font-family: 'Playfair Display', serif; font-size: 18px; font-weight: 700; font-style: italic; color: #fff; text-decoration: none; transition: color .3s; }
+    .site-header.scrolled .logo { color: var(--text); }
+    .nav-links { display: none; list-style: none; gap: 28px; }
+    @media(min-width:1024px){ .nav-links { display: flex; } }
+    .nav-links a { color: rgba(255,255,255,.85); text-decoration: none; font-size: 14px; font-weight: 500; transition: color .2s; }
+    .site-header.scrolled .nav-links a { color: var(--muted); }
+    .nav-links a:hover { color: var(--terra); }
+    .header-reserve { display: none; }
+    @media(min-width:768px){ .header-reserve { display: flex; gap: 14px; align-items: center; } }
+    .header-phone { color: rgba(255,255,255,.9); font-weight: 600; text-decoration: none; font-size: 15px; transition: color .3s; }
+    .site-header.scrolled .header-phone { color: var(--text); }
+    .burger { background: none; border: none; cursor: pointer; padding: 8px; display: flex; flex-direction: column; gap: 5px; }
+    .burger span { display: block; width: 24px; height: 2px; background: #fff; border-radius: 2px; transition: background .3s; }
+    .site-header.scrolled .burger span { background: var(--text); }
+    @media(min-width:1024px){ .burger { display: none; } }
+
+    /* MOBILE MENU */
+    .mobile-menu { position: fixed; inset: 0; background: var(--bg); z-index: 200; display: flex; flex-direction: column; padding: 24px; transform: translateX(-100%); transition: transform .3s ease; }
+    .mobile-menu.open { transform: translateX(0); }
+    .mobile-close { align-self: flex-end; background: none; border: none; font-size: 28px; cursor: pointer; color: var(--text); }
+    .mobile-nav { display: flex; flex-direction: column; gap: 4px; margin-top: 24px; }
+    .mobile-nav a { color: var(--text); text-decoration: none; font-family: 'Playfair Display', serif; font-size: 24px; font-weight: 700; font-style: italic; padding: 14px 0; border-bottom: 1px solid var(--border); }
+    .mobile-menu-foot { margin-top: auto; display: flex; flex-direction: column; gap: 12px; }
+
+    /* HERO */
+    .hero { min-height: 100vh; display: flex; align-items: center; justify-content: center; text-align: center; position: relative; overflow: hidden; }
+    .hero-bg { position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(44,32,23,.55) 0%, rgba(44,32,23,.4) 60%, rgba(44,32,23,.7) 100%); z-index: 1; }
+    .hero-bg-img { position: absolute; inset: 0; background: linear-gradient(135deg, #3a1f10 0%, #6b3020 30%, #4a2515 60%, #2c2017 100%); z-index: 0; display: flex; align-items: center; justify-content: center; font-size: 160px; opacity: .4; }
+    .hero-content { position: relative; z-index: 2; padding: 80px 0; }
+    .hero-eyebrow { font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: rgba(255,255,255,.7); margin-bottom: 20px; }
+    .hero h1 { color: #fff; margin-bottom: 20px; }
+    .hero-sub { color: rgba(255,255,255,.78); font-size: 18px; max-width: 520px; margin: 0 auto 36px; }
+    .hero-btns { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; margin-bottom: 32px; }
+    @media(max-width:639px){ .hero-btns .btn { width: 100%; } }
+    .hero-info { display: flex; flex-wrap: wrap; gap: 24px; justify-content: center; }
+    .hero-info-item { display: flex; align-items: center; gap: 8px; color: rgba(255,255,255,.75); font-size: 14px; font-weight: 500; }
+
+    /* SECTION LABELS */
+    .section-label { font-size: 11px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--terra); margin-bottom: 10px; }
+    .section-title { color: var(--text); margin-bottom: 14px; }
+    .section-header { margin-bottom: 48px; }
+
+    /* ABOUT */
+    .about { background: var(--white); }
+    .about-grid { display: grid; gap: 48px; align-items: center; }
+    @media(min-width:1024px){ .about-grid { grid-template-columns: 1fr 1fr; } }
+    .about-img { background: linear-gradient(135deg, #f5e6d0, #e8c9a8); border-radius: 20px; height: 400px; display: flex; align-items: center; justify-content: center; font-size: 80px; }
+    .about-text h2 { margin-bottom: 16px; }
+    .about-text p { margin-bottom: 16px; }
+
+    /* MENU TABS */
+    .menu { background: var(--bg); }
+    .menu-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 36px; border-bottom: 2px solid var(--border); padding-bottom: 0; }
+    .tab-btn { background: none; border: none; font-family: 'Inter', sans-serif; font-size: 15px; font-weight: 600; color: var(--muted); cursor: pointer; padding: 12px 20px; border-bottom: 3px solid transparent; margin-bottom: -2px; transition: all .2s; }
+    .tab-btn.active { color: var(--terra); border-bottom-color: var(--terra); }
+    .tab-btn:hover:not(.active) { color: var(--text); }
+    .menu-content { display: none; }
+    .menu-content.active { display: block; }
+    .menu-list { display: grid; gap: 0; }
+    @media(min-width:768px){ .menu-list { grid-template-columns: repeat(2, 1fr); gap: 0 40px; } }
+    .menu-item { display: flex; justify-content: space-between; align-items: flex-start; padding: 16px 0; border-bottom: 1px solid var(--border); gap: 20px; }
+    .menu-item:last-child { border-bottom: none; }
+    .menu-item-info { flex: 1; }
+    .menu-item-name { font-weight: 600; font-size: 16px; color: var(--text); margin-bottom: 4px; }
+    .menu-item-desc { font-size: 13px; color: var(--muted); }
+    .menu-item-price { font-family: 'Inter', sans-serif; font-size: 16px; font-weight: 700; color: var(--gold); white-space: nowrap; padding-top: 2px; }
+
+    /* GALLERY */
+    .gallery { background: var(--white); }
+    .gallery-grid { display: grid; gap: 12px; grid-template-columns: repeat(2, 1fr); }
+    @media(min-width:768px){ .gallery-grid { grid-template-columns: repeat(3, 1fr); } }
+    .gallery-item { border-radius: 16px; overflow: hidden; aspect-ratio: 4/3; background: var(--parchment); display: flex; align-items: center; justify-content: center; font-size: 48px; cursor: pointer; transition: transform .2s; }
+    .gallery-item:hover { transform: scale(.98); }
+    .gallery-item:first-child { grid-column: span 2; aspect-ratio: 16/9; font-size: 80px; }
+    @media(min-width:768px){ .gallery-item:first-child { grid-column: span 1; aspect-ratio: 4/3; font-size: 48px; } }
+
+    /* REVIEWS */
+    .reviews { background: var(--parchment); }
+    .reviews-grid { display: grid; gap: 20px; }
+    @media(min-width:768px){ .reviews-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media(min-width:1024px){ .reviews-grid { grid-template-columns: repeat(3, 1fr); } }
+    .review-card { background: var(--white); border-radius: 16px; padding: 24px; box-shadow: 0 2px 12px rgba(44,32,23,.07); display: flex; flex-direction: column; }
+    .review-quote { font-size: 40px; color: var(--terra); opacity: .3; line-height: 1; margin-bottom: 8px; font-family: 'Playfair Display', serif; }
+    .review-text { font-size: 15px; color: var(--text); line-height: 1.65; font-style: italic; margin-bottom: 16px; }
+    .review-footer { display: flex; align-items: center; gap: 12px; margin-top: auto; }
+    .review-footer > div { display: flex; flex-direction: column; min-width: 0; }
+    .ava { width: 38px; height: 38px; border-radius: 50%; background: var(--terra); color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 13px; flex-shrink: 0; }
+    .stars { color: var(--gold); font-size: 14px; letter-spacing: 1px; }
+    .rev-name { font-weight: 600; font-size: 13px; color: var(--text); }
+    .rev-meta { font-size: 12px; color: var(--muted); }
+
+    /* BOOKING FORM */
+    .booking { background: var(--terra); }
+    .booking-inner { max-width: 700px; margin: 0 auto; }
+    .booking h2 { color: #fff; margin-bottom: 8px; }
+    .booking .sub { color: rgba(255,255,255,.75); font-size: 17px; margin-bottom: 36px; }
+    .form-grid { display: grid; gap: 14px; }
+    @media(min-width:640px){ .form-grid { grid-template-columns: repeat(2, 1fr); } }
+    .form-group { display: flex; flex-direction: column; gap: 6px; }
+    .form-group label { font-size: 13px; font-weight: 600; color: rgba(255,255,255,.8); }
+    .form-group input, .form-group select { height: 52px; padding: 0 16px; border-radius: 8px; border: 2px solid rgba(255,255,255,.25); background: rgba(255,255,255,.12); color: #fff; font-size: 15px; font-family: 'Inter', sans-serif; outline: none; transition: border .2s; -webkit-appearance: none; appearance: none; }
+    .form-group input::placeholder { color: rgba(255,255,255,.45); }
+    .form-group input:focus, .form-group select:focus { border-color: rgba(255,255,255,.7); }
+    .form-group select option { color: var(--text); background: var(--white); }
+    .form-span2 { grid-column: 1 / -1; }
+    .stepper { display: flex; align-items: center; gap: 12px; background: rgba(255,255,255,.12); border: 2px solid rgba(255,255,255,.25); border-radius: 8px; height: 52px; padding: 0 4px; }
+    .stepper button { background: none; border: none; color: #fff; font-size: 22px; cursor: pointer; width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; border-radius: 6px; transition: background .2s; }
+    .stepper button:hover { background: rgba(255,255,255,.15); }
+    .stepper span { flex: 1; text-align: center; font-size: 16px; font-weight: 700; color: #fff; }
+
+    /* MAP/CONTACTS */
+    .contacts { background: var(--white); }
+    .contacts-grid { display: grid; gap: 40px; }
+    @media(min-width:1024px){ .contacts-grid { grid-template-columns: 1fr 1fr; } }
+    .map-box { background: var(--parchment); border-radius: 16px; height: 360px; display: flex; align-items: center; justify-content: center; font-size: 60px; }
+    .info-row { display: flex; gap: 16px; margin-bottom: 20px; }
+    .info-icon { width: 44px; height: 44px; background: rgba(192,102,76,.12); border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 20px; flex-shrink: 0; }
+    .info-text strong { display: block; font-size: 15px; color: var(--text); margin-bottom: 2px; }
+    .info-text span { font-size: 14px; color: var(--muted); }
+
+    /* FOOTER */
+    .site-footer { background: #1a0d05; padding: 48px 0 24px; }
+    .footer-grid { display: grid; gap: 32px; }
+    @media(min-width:768px){ .footer-grid { grid-template-columns: 2fr 1fr 1fr; } }
+    .footer-logo { font-family: 'Playfair Display', serif; font-size: 20px; font-weight: 700; font-style: italic; color: #fff; margin-bottom: 10px; }
+    .footer-desc { color: rgba(255,255,255,.4); font-size: 13px; line-height: 1.65; }
+    .footer h4 { color: rgba(255,255,255,.5); font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; margin-bottom: 14px; }
+    .footer-links { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+    .footer-links a { color: rgba(255,255,255,.4); text-decoration: none; font-size: 14px; transition: color .2s; }
+    .footer-links a:hover { color: var(--terra); }
+    .footer-bottom { margin-top: 40px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,.07); text-align: center; }
+    .footer-bottom p { color: rgba(255,255,255,.2); font-size: 13px; }
+
+    /* REVEAL */
+    .reveal { opacity: 0; transform: translateY(20px); transition: opacity .55s ease, transform .55s ease; }
+    .reveal.in { opacity: 1; transform: translateY(0); }
+    @media(prefers-reduced-motion:reduce){ .reveal, .btn { transition: none !important; } }
+  /* LIGHTBOX */
+  .lightbox { display: none; position: fixed; inset: 0; background: rgba(0,0,0,.93); z-index: 500; align-items: center; justify-content: center; }
+  .lightbox.open { display: flex; }
+  .lb-img { max-width: 90vw; max-height: 85vh; object-fit: contain; border-radius: 6px; display: block; }
+  .lb-close { position: absolute; top: 16px; right: 16px; background: rgba(255,255,255,.14); border: none; color: #fff; width: 44px; height: 44px; border-radius: 50%; font-size: 20px; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: background .2s; }
+  .lb-close:hover { background: rgba(255,255,255,.28); }
+  .lb-prev, .lb-next { position: absolute; top: 50%; transform: translateY(-50%); background: rgba(255,255,255,.12); border: none; color: #fff; width: 52px; height: 52px; border-radius: 50%; font-size: 30px; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: background .2s; line-height: 1; }
+  .lb-prev:hover, .lb-next:hover { background: rgba(255,255,255,.25); }
+  .lb-prev { left: 16px; }
+  .lb-next { right: 16px; }
+  .lb-counter { position: absolute; bottom: 20px; left: 50%; transform: translateX(-50%); color: rgba(255,255,255,.5); font-size: 13px; font-weight: 600; letter-spacing: .06em; }
+  /* BACK TO TOP */
+  .btt { position: fixed; bottom: 24px; right: 24px; z-index: 999; width: 40px; height: 40px; border-radius: 50%; background: rgba(20,20,30,.85); border: 1px solid rgba(255,255,255,.2); color: rgba(255,255,255,.7); font-size: 18px; cursor: pointer; display: flex; align-items: center; justify-content: center; opacity: 0; transform: translateY(16px); transition: opacity .3s ease, transform .3s ease; pointer-events: none; backdrop-filter: blur(8px); }
+  .btt.visible { opacity: 1; transform: translateY(0); pointer-events: auto; }
+  .btt:hover { color: #fff; border-color: rgba(255,255,255,.5); }
+  </style>
+</head>
+<body>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mm">
+  <button class="mobile-close" onclick="toggleMenu(false)">✕</button>
+  <nav class="mobile-nav">
+    <a href="#about" onclick="toggleMenu(false)">О нас</a>
+    <a href="#menu" onclick="toggleMenu(false)">Меню</a>
+    <a href="#gallery" onclick="toggleMenu(false)">Галерея</a>
+    <a href="#booking" onclick="toggleMenu(false)">Бронирование</a>
+    <a href="#contacts" onclick="toggleMenu(false)">Контакты</a>
+  </nav>
+  <div class="mobile-menu-foot">
+    <a href="#booking" class="btn btn-terra btn-full" onclick="toggleMenu(false)">Забронировать стол</a>
+    <a href="tel:+73431234567" class="btn btn-outline btn-full">📞 Позвонить</a>
+  </div>
+</div>
+
+<!-- HEADER -->
+<header class="site-header" id="hdr">
+  <div class="container">
+    <div class="header-inner">
+      <a href="#" class="logo">Борщ и Вино</a>
+      <ul class="nav-links">
+        <li><a href="#about">О нас</a></li>
+        <li><a href="#menu">Меню</a></li>
+        <li><a href="#gallery">Галерея</a></li>
+        <li><a href="#reviews">Отзывы</a></li>
+        <li><a href="#contacts">Контакты</a></li>
+      </ul>
+      <div class="header-reserve">
+        <a href="tel:+73431234567" class="header-phone">+7 (343) 123-45-67</a>
+        <a href="#booking" class="btn btn-terra" style="height:40px;padding:0 18px;font-size:14px;">Забронировать</a>
+      </div>
+      <button class="burger" onclick="toggleMenu(true)"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg-img" style="font-size:0"><img src="images/hero-bg.jpg" alt="" style="width:100%;height:100%;object-fit:cover;opacity:0.45;"></div>
+  <div class="hero-bg"></div>
+  <div class="container">
+    <div class="hero-content">
+      <div class="hero-eyebrow">Авторская кухня · Екатеринбург</div>
+      <h1>Вкус, который<br>остаётся</h1>
+      <p class="hero-sub">Ресторан «Борщ и Вино» — место, где традиции русской кухни встречаются с современным взглядом на еду.</p>
+      <div class="hero-btns">
+        <a href="#booking" class="btn btn-terra">Забронировать стол</a>
+        <a href="#menu" class="btn btn-white">Посмотреть меню</a>
+      </div>
+      <div class="hero-info">
+        <div class="hero-info-item">🕐 Пн–Вс: 12:00–24:00</div>
+        <div class="hero-info-item">📍 ул. Ленина, 15</div>
+        <div class="hero-info-item">⭐ 4.8 на Яндекс Картах</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-img reveal" style="font-size:0"><img src="images/about.jpg" alt="Ресторан" style="width:100%;height:100%;object-fit:cover;border-radius:20px;display:block;"></div>
+      <div class="reveal">
+        <div class="section-label">О нас</div>
+        <h2 class="section-title">Мы открылись в 2019</h2>
+        <p>Ресторан «Борщ и Вино» — это история о любви к настоящей еде. Наш шеф-повар Михаил Орлов вернулся из Парижа с идеей: взять лучшее из русской кухни и переосмыслить его через призму современной гастрономии.</p>
+        <p style="margin-top:12px">У нас 70 посадочных мест, живая музыка по пятницам и субботам, и карта вин из 120 позиций.</p>
+        <div style="display:flex;gap:24px;margin-top:32px;flex-wrap:wrap;">
+          <div style="text-align:center"><div style="font-family:'Playfair Display',serif;font-size:36px;font-weight:700;color:var(--terra)">120+</div><div style="font-size:13px;color:var(--muted)">позиций в меню</div></div>
+          <div style="text-align:center"><div style="font-family:'Playfair Display',serif;font-size:36px;font-weight:700;color:var(--terra)">4.8★</div><div style="font-size:13px;color:var(--muted)">рейтинг</div></div>
+          <div style="text-align:center"><div style="font-family:'Playfair Display',serif;font-size:36px;font-weight:700;color:var(--terra)">5 лет</div><div style="font-size:13px;color:var(--muted)">на рынке</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MENU -->
+<section class="menu" id="menu">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-label">Наше меню</div>
+      <h2 class="section-title">Авторская кухня</h2>
+      <p>Сезонные ингредиенты, локальные фермеры, рецепты с историей.</p>
+    </div>
+    <div class="menu-tabs reveal">
+      <button class="tab-btn active" onclick="switchTab('zavtrak')">Завтраки</button>
+      <button class="tab-btn" onclick="switchTab('obedy')">Обеды</button>
+      <button class="tab-btn" onclick="switchTab('uzhiny')">Ужины</button>
+      <button class="tab-btn" onclick="switchTab('napitki')">Напитки</button>
+    </div>
+    <div id="tab-zavtrak" class="menu-content active">
+      <div class="menu-list">
+        <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Яйца Бенедикт</div><div class="menu-item-desc">Голландский соус, шпинат, бекон, хлеб на закваске</div></div><div class="menu-item-price">620 ₽</div></div>
+        <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Каша с брусникой</div><div class="menu-item-desc">Овсяная каша, лесная брусника, мёд, кедровые орехи</div></div><div class="menu-item-price">380 ₽</div></div>
+        <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Омлет с трюфелем</div><div class="menu-item-desc">3 яйца, трюфельное масло, пармезан, свежая зелень</div></div><div class="menu-item-price">790 ₽</div></div>
+        <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Блины «Тройка»</div><div class="menu-item-desc">3 вида начинки: красная икра, семга, грибы с луком</div></div><div class="menu-item-price">950 ₽</div></div>
+      </div>
+    </div>
+    <div id="tab-obedy" class="menu-content">
+      <div class="menu-list">
+        <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Борщ с пампушками</div><div class="menu-item-desc">Говяжий бульон, свекла, капуста, сметана, чесночные пампушки</div></div><div class="menu-item-price">490 ₽</div></div>
+        <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Солянка сборная</div><div class="menu-item-desc">5 видов мяса, каперсы, оливки, лимон, сметана</div></div><div class="menu-item-price">550 ₽</div></div>
+        <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Пельмени ручной лепки</div><div class="menu-item-desc">Говядина + свинина, сметана, сливочное масло</div></div><div class="menu-item-price">680 ₽</div></div>
+        <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Бизнес-ланч</div><div class="menu-item-desc">Суп + горячее + салат + хлеб (пн–пт 12:00–16:00)</div></div><div class="menu-item-price">590 ₽</div></div>
+      </div>
+    </div>
+    <div id="tab-uzhiny" class="menu-content">
+      <div class="menu-list">
+        <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Говяжий стейк «Томагавк»</div><div class="menu-item-desc">Мраморная говядина, соус «Перно», картофель гратен</div></div><div class="menu-item-price">3 200 ₽</div></div>
+        <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Сёмга на кедровой доске</div><div class="menu-item-desc">Норвежская сёмга, лимонно-дилльный крем, спаржа</div></div><div class="menu-item-price">1 490 ₽</div></div>
+        <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Телячьи щёчки</div><div class="menu-item-desc">Томлёные 8 часов, полента, соус демиглас</div></div><div class="menu-item-price">1 850 ₽</div></div>
+        <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Утиная грудка</div><div class="menu-item-desc">Утка конфи, соус из вишни, пюре из сельдерея</div></div><div class="menu-item-price">1 690 ₽</div></div>
+      </div>
+    </div>
+    <div id="tab-napitki" class="menu-content">
+      <div class="menu-list">
+        <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Авторский борщ-шот</div><div class="menu-item-desc">Водка на свекольном соке, хрен, лимон — 50 мл</div></div><div class="menu-item-price">350 ₽</div></div>
+        <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Клюквенный морс</div><div class="menu-item-desc">Свежая клюква, мёд, мята — без сахара</div></div><div class="menu-item-price">290 ₽</div></div>
+        <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Игристое «Абрау-Дюрсо» Брют</div><div class="menu-item-desc">Краснодарский край, 0.75 л / 0.15 л</div></div><div class="menu-item-price">2 400 / 590 ₽</div></div>
+        <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Кофе фильтр «Монастырский»</div><div class="menu-item-desc">Авторская обжарка, эфиопия Иргачиф</div></div><div class="menu-item-price">320 ₽</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="gallery" id="gallery">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-label">Атмосфера</div>
+      <h2 class="section-title">Интерьер и блюда</h2>
+    </div>
+    <div class="gallery-grid reveal">
+      <div class="gallery-item" style="font-size:0;cursor:pointer" onclick="openLightbox(0)"><img src="images/gallery-1.jpg" alt="" style="width:100%;height:100%;object-fit:cover;"></div>
+      <div class="gallery-item" style="font-size:0;cursor:pointer" onclick="openLightbox(1)"><img src="images/gallery-2.jpg" alt="" style="width:100%;height:100%;object-fit:cover;"></div>
+      <div class="gallery-item" style="font-size:0;cursor:pointer" onclick="openLightbox(2)"><img src="images/gallery-3.jpg" alt="" style="width:100%;height:100%;object-fit:cover;"></div>
+      <div class="gallery-item" style="font-size:0;cursor:pointer" onclick="openLightbox(3)"><img src="images/gallery-4.jpg" alt="" style="width:100%;height:100%;object-fit:cover;"></div>
+      <div class="gallery-item" style="font-size:0;cursor:pointer" onclick="openLightbox(4)"><img src="images/gallery-5.jpg" alt="" style="width:100%;height:100%;object-fit:cover;"></div>
+      <div class="gallery-item" style="font-size:0;cursor:pointer" onclick="openLightbox(5)"><img src="images/gallery-6.jpg" alt="" style="width:100%;height:100%;object-fit:cover;"></div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="reviews" id="reviews">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-label">Гости о нас</div>
+      <h2 class="section-title">Говорят гости</h2>
+    </div>
+    <div class="reviews-grid">
+      <div class="review-card reveal"><div class="review-quote">"</div><p class="review-text">«Лучший борщ в городе, без преувеличения. Атмосфера уютная, персонал внимательный. Приходим каждую пятницу с мужем — это уже традиция!»</p><div class="review-footer"><div class="ava">НК</div><div><div class="stars">★★★★★</div><div class="rev-name">Наталья Козлова</div><div class="rev-meta">Яндекс Карты · 1 нед. назад</div></div></div></div>
+      <div class="review-card reveal"><div class="review-quote">"</div><p class="review-text">«Заказали стол на годовщину — всё было идеально. Живая музыка, вкуснейший томагавк, отличное вино. Персонал принёс комплимент от шефа. Спасибо!»</p><div class="review-footer"><div class="ava">РМ</div><div><div class="stars">★★★★★</div><div class="rev-name">Руслан Мухамедов</div><div class="rev-meta">2ГИС · 2 нед. назад</div></div></div></div>
+      <div class="review-card reveal"><div class="review-quote">"</div><p class="review-text">«Бизнес-ланч за 590₽ — это просто подарок. Суп наваристый, горячее всегда свежее. Хожу каждую неделю с коллегами. Очередей почти нет.»</p><div class="review-footer"><div class="ava">ДФ</div><div><div class="stars">★★★★☆</div><div class="rev-name">Дарья Фомина</div><div class="rev-meta">Google Maps · 3 нед. назад</div></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- BOOKING -->
+<section class="booking" id="booking">
+  <div class="container">
+    <div class="booking-inner reveal">
+      <div class="section-label" style="color:rgba(255,255,255,.6)">Онлайн-бронирование</div>
+      <h2>Забронировать стол</h2>
+      <p class="sub">Заполните форму — подтвердим в течение 15 минут по телефону.</p>
+      <form id="bookForm" onsubmit="submitBook(event)">
+        <div class="form-grid">
+          <div class="form-group"><label>Ваше имя</label><input type="text" placeholder="Иван Иванов" required></div>
+          <div class="form-group"><label>Телефон</label><input type="tel" placeholder="+7 (___) ___-__-__" required></div>
+          <div class="form-group"><label>Дата</label><input type="date" id="bookDate" required></div>
+          <div class="form-group"><label>Время</label>
+            <select><option>12:00</option><option>13:00</option><option>14:00</option><option>15:00</option><option>18:00</option><option>19:00</option><option>20:00</option><option>21:00</option><option>22:00</option></select>
+          </div>
+          <div class="form-group"><label>Количество гостей</label>
+            <div class="stepper"><button type="button" onclick="changeGuests(-1)">−</button><span id="guestCount">2</span><button type="button" onclick="changeGuests(1)">+</button></div>
+          </div>
+          <div class="form-group"><label>Комментарий (необязательно)</label><input type="text" placeholder="Аллергии, повод, пожелания..."></div>
+          <div class="form-group form-span2">
+            <button type="submit" class="btn btn-white btn-full" id="bookBtn" style="height:54px;font-size:16px;">Забронировать стол →</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACTS -->
+<section class="contacts" id="contacts">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-label">Как нас найти</div>
+      <h2 class="section-title">Мы на карте</h2>
+    </div>
+    <div class="contacts-grid reveal">
+      <div class="map-box" style="font-size:0;overflow:hidden"><img src="images/map.png" alt="Карта" style="width:100%;height:100%;object-fit:cover;display:block;"></div>
+      <div>
+        <div class="info-row"><div class="info-icon">📍</div><div class="info-text"><strong>Адрес</strong><span>г. Екатеринбург, ул. Ленина, 15</span></div></div>
+        <div class="info-row"><div class="info-icon">📞</div><div class="info-text"><strong>Телефон для бронирования</strong><span><a href="tel:+73431234567" style="color:var(--terra);font-weight:700;text-decoration:none">+7 (343) 123-45-67</a></span></div></div>
+        <div class="info-row"><div class="info-icon">🕐</div><div class="info-text"><strong>Режим работы</strong><span>Ежедневно 12:00–00:00<br>Кухня до 23:00</span></div></div>
+        <div class="info-row"><div class="info-icon">🅿️</div><div class="info-text"><strong>Парковка</strong><span>Бесплатная стоянка у входа, 20 мест</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div><div class="footer-logo">Борщ и Вино</div><p class="footer-desc">Авторский ресторан в Екатеринбурге. Открыты ежедневно 12:00–00:00. Живая музыка по пятницам и субботам.</p></div>
+      <div><h4>Меню</h4><ul class="footer-links"><li><a href="#menu">Завтраки</a></li><li><a href="#menu">Обеды</a></li><li><a href="#menu">Ужины</a></li><li><a href="#menu">Напитки</a></li></ul></div>
+      <div><h4>Контакты</h4><ul class="footer-links"><li><a href="tel:+73431234567">+7 (343) 123-45-67</a></li><li><a href="#contacts">ул. Ленина, 15</a></li><li><a href="#booking">Забронировать стол</a></li></ul></div>
+    </div>
+    <div class="footer-bottom"><p>© 2025 Ресторан «Борщ и Вино». ИП Орлов М.А., ИНН 6601234567</p></div>
+  </div>
+</footer>
+
+<script>
+  // Header
+  window.addEventListener('scroll', () => document.getElementById('hdr').classList.toggle('scrolled', window.scrollY > 80));
+
+  // Mobile menu
+  function toggleMenu(open) { document.getElementById('mm').classList.toggle('open', open); document.body.style.overflow = open ? 'hidden' : ''; }
+
+  // Menu tabs
+  function switchTab(id) {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.menu-content').forEach(c => c.classList.remove('active'));
+    event.target.classList.add('active');
+    document.getElementById('tab-' + id).classList.add('active');
+  }
+
+  // Guests stepper
+  let guests = 2;
+  function changeGuests(d) { guests = Math.max(1, Math.min(12, guests + d)); document.getElementById('guestCount').textContent = guests; }
+
+  // Set min date for booking
+  document.getElementById('bookDate').min = new Date().toISOString().split('T')[0];
+
+  // Form submit
+  function submitBook(e) {
+    e.preventDefault();
+    const btn = document.getElementById('bookBtn');
+    btn.textContent = '⏳ Отправляем…';
+    btn.disabled = true;
+    setTimeout(() => { btn.textContent = '✓ Стол забронирован! Ждите звонка.'; btn.style.background = '#22C55E'; btn.style.color = '#fff'; }, 1400);
+  }
+
+  // Reveal
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        const sibs = [...e.target.parentElement.querySelectorAll('.reveal')];
+        setTimeout(() => e.target.classList.add('in'), sibs.indexOf(e.target) * 90);
+        obs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+  // Back to top
+  window.addEventListener('scroll', function(){ var b=document.getElementById('btt'); if(b) b.classList.toggle('visible', window.scrollY > 400); }, { passive: true });
+  // Lightbox
+  const galleryImages=['images/gallery-1.jpg','images/gallery-2.jpg','images/gallery-3.jpg','images/gallery-4.jpg','images/gallery-5.jpg','images/gallery-6.jpg'];
+  let lbIdx=0;
+  function openLightbox(i){lbIdx=i;document.getElementById('lbImg').src=galleryImages[i];document.getElementById('lbCounter').textContent=(i+1)+' / '+galleryImages.length;document.getElementById('lightbox').classList.add('open');document.body.style.overflow='hidden';}
+  function closeLightbox(){document.getElementById('lightbox').classList.remove('open');document.body.style.overflow='';}
+  function lbNav(d){lbIdx=(lbIdx+d+galleryImages.length)%galleryImages.length;document.getElementById('lbImg').src=galleryImages[lbIdx];document.getElementById('lbCounter').textContent=(lbIdx+1)+' / '+galleryImages.length;}
+  function lbClickOut(e){if(e.target===document.getElementById('lightbox'))closeLightbox();}
+  document.addEventListener('keydown',function(e){if(!document.getElementById('lightbox').classList.contains('open'))return;if(e.key==='Escape')closeLightbox();if(e.key==='ArrowLeft')lbNav(-1);if(e.key==='ArrowRight')lbNav(1);});
+</script>
+<div class="lightbox" id="lightbox" onclick="lbClickOut(event)">
+  <button class="lb-close" onclick="closeLightbox()">&#10005;</button>
+  <button class="lb-prev" onclick="lbNav(-1);event.stopPropagation()">&#8249;</button>
+  <img class="lb-img" id="lbImg" src="" alt="">
+  <button class="lb-next" onclick="lbNav(1);event.stopPropagation()">&#8250;</button>
+  <div class="lb-counter" id="lbCounter"></div>
+</div>
+<button class="btt" id="btt" aria-label="Наверх" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+</body>
+</html>
